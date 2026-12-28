@@ -1,17 +1,51 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Roboto:wght@300;400;500&display=swap');
 
 .desktop {
-  min-height: 100vh;
+  min-height: 100vh;  
+  height: 100vh;
   width: 100%;
-  background: #293838;
-    background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(194, 191, 191, 0.185) 0px,
-      rgba(167, 154, 154, 0.274) 1px,
-      transparent 1px,
-      transparent 3px
-    );
+  display: block;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-image: url(./assets/fondo2.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  filter: brightness(100%) saturate(110%) contrast(98%);
+}
+
+.desktop-contenedor{
+  position: relative;
+  width: 1500px;
+  height: 950px;
+  flex-shrink: 0;
+  transform-origin: top left;
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+
+/* Tablets */
+@media (max-width: 768px) {
+  .desktop {
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .desktop {
+    background-position: 60% center;
+    background-size: cover;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop {
+    background-position: 60% center;
+  }
 }
 
 #root{
@@ -27,37 +61,35 @@
 body {
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
   
 }
 
 .window {
   position: absolute;
-  width: min(520px, 90vw);
-  height: min(500px, 75vh);
-  background: #c0c0c0;
-  border-top: 3px solid rgb(145, 134, 134);
-  border-left: 3px solid rgb(141, 122, 122);
-  border-right: 2px solid #4d4747;
-  border-bottom: 2px solid #404040;
-  box-shadow: 2px 2px 0 #000;
+  width: 95vw;
+  height: 85vh;
+  max-width: 1000px;
+  max-height: 800px;
+  background: #e0d9d9;
+  border-top: 3px solid rgb(110, 106, 106);
+  border-left: 3px solid rgb(150, 132, 132);
+  border-right: 2px solid #292121;
+  border-bottom: 2px solid #5c5353;
+  box-shadow: 2px 2px 0 #c2afaf;
   overflow: hidden;
   box-sizing: border-box;
 }
 
 .window-titlebar {
   height: 30px;
-
-  background: #332c42;
-  color: rgb(136, 135, 135);
-
+  background: #c3b8dd;
+  color: rgb(20, 17, 17);
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   padding: 0 4px;
-
   box-sizing: border-box;
-
   font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
   font-weight: bold;
   font-size: 14px;
@@ -81,18 +113,6 @@ body {
   line-height: 16px;
 }
 
-.acercade {
-  height: calc(100% - 30px);
-  width: 100%;
-  overflow-y: scroll;
-  overflow-x: hidden;
-  padding: 18px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
 .acercade::-webkit-scrollbar {
   width: 16px;
 }
@@ -110,44 +130,24 @@ body {
   border-bottom: 2px solid #404040;
 }
 
+h2, .webpagestampa {
+  object-fit: cover;
+  display: flex;
+}
 
 .tag {
-  margin-top: 5px;
-  font-size: 0.8rem;
+  padding: 13px;
+  margin-top: 7px;
+  font-size: 0.9rem;
   letter-spacing: 3px;
-  color: #161518;
+  color: #3f3c44;
   font-weight: 400;
   
 }
 
-.acercade-texto h1 {
-  font-family: 'Bree Serif', serif;
-  font-size: 1.7rem;
-  color: #221f1f;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-
- }
-
- .acercade-texto{
-  width: 100%;
-  box-sizing: border-box;
- }
-
-.acercade-texto p { 
-  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  color: #35322d;
-  max-width: 700px;
-  text-align: justify;
-  text-transform: none;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 1px;
-}
-
 .desktop-icon svg {
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
 }
 
 .desktop-icon span {
@@ -155,7 +155,7 @@ body {
 }
 
 .desktop-icon {
-  width: 80px;
+  width: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -174,125 +174,117 @@ button:hover {
   cursor: pointer;
 }
 
-.acercade-foto {
+/* CONTENEDOR */
+.about-presentation {
   position: relative;
-  width: 180px;
-  height: 180px;
-  flex-shrink: 0;
-  transition: transform 0.15s ease-out;
-  transform-style: preserve-3d;
+  width: 100%;
+  min-height: 350px;
+  overflow: hidden;
 }
 
-.acercade-foto img {
-  max-width: 100%;
+/* TEXTO POR DELANTE */
+.presentation-text {
+  position: relative;
+  z-index: 2;
+  width: 65%;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+/* FOTO POR DETRÁS */
+.presentation-photo {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+
+  /* DESVANECIMIENTO */
+  -webkit-mask-image:
+    linear-gradient(to left, black 20%, transparent 100%);
+
+  mask-image:
+    linear-gradient(to left, black 20%, transparent 100%);
+}
+
+/* IMAGEN PIXELADA */
+.presentation-photo canvas {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 
-  border-radius: 24px;
-
-  position: relative;
-  z-index: 2;
-
-  border: 2px solid rgba(31, 24, 53, 0.5);
-
-  transition: 
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
+   filter:
+    sepia(20%)
+    saturate(30%)
+    hue-rotate(700deg)
+    brightness(1.6);
 }
 
+.about-presentation h1 {
+  font-family: 'Bree Serif', serif;
+  font-size: 1.7rem;
+  color: #221f1f;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
 
-.decoración-foto {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+ }
 
-  border: 2px solid #251b15;
-  border-radius: 24px;
-
-  top: 14px;
-  left: 14px;
-
-  opacity: 0.5;
-}
-
-.acercade-foto:hover img {
-  border-color: #D96C2C;
-
-  box-shadow:
-    0 0 15px #82c24d,
-    0 0 40px #D96C2C;
-}
-
-.titulo_dos{
-  font-size: 30px;
-  text-align: center; 
-  font-family: fantasy;
-  letter-spacing: 3px;
-  -webkit-text-stroke: 1px rgb(189, 179, 179);
- 
+.about-presentation p { 
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: #35322d;
+  max-width: 700px;
+  text-align: left;
+  text-transform: none;
+  font-size: 0.90rem;
+  line-height: 1.5;
+  letter-spacing: 1px;
 }
 
 .taskbar {
-  position: fixed;
+  position: absolute;
   bottom: 0;
   left: 0;
-
   width: 100%;
   height: 42px;
-
-  background: #865a80;
-
+  background: #bd9bb8;
   border-top: 2px solid rgb(70, 43, 73);
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   padding: 3px 5px;
   box-sizing: border-box;
-
   z-index: 1000;
 }
 
 
 .start-button {
   height: 32px;
-
   padding: 0 12px;
-
   background: #c0c0c0;
-
   border: none;
-
   border-top: 2px solid white;
   border-left: 2px solid white;
-
   border-right: 2px solid #555;
   border-bottom: 2px solid #555;
-
   font-family: "MS Sans Serif", sans-serif;
   font-size: 14px;
   font-weight: bold;
-
   cursor: pointer;
 }
 
 .taskbar-time {
   height: 28px;
-
   min-width: 70px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-top: 2px solid #777;
   border-left: 2px solid #777;
-
   border-right: 2px solid rgb(83, 66, 66);
   border-bottom: 2px solid rgb(80, 61, 61);
-
   font-family: "MS Sans Serif", sans-serif;
   font-size: 13px;
 }
@@ -301,19 +293,14 @@ button:hover {
   position: absolute;
   width: 850px;
   height: 700px;
-
   background: #4f3f53;
-
   border-top: 3px solid rgb(206, 196, 196);
   border-left: 3px solid rgb(192, 173, 173);
   border-right: 3px solid #404040;
   border-bottom: 3px solid #404040;
-
   box-shadow: 2px 2px 0 #000;
-
   overflow: hidden;
   box-sizing: border-box;
-
   z-index: 100;
 }
 
@@ -326,25 +313,18 @@ button:hover {
   padding: 15px;
 }
 
-
-
 .contact-window {
   position: absolute;
   width: 650px;
   height: 700px;
-
   background: #848676;
-
   border-top: 3px solid rgb(206, 196, 196);
   border-left: 3px solid rgb(192, 173, 173);
   border-right: 3px solid #404040;
   border-bottom: 3px solid #404040;
-
   box-shadow: 2px 2px 0 #000;
-
   overflow: hidden;
   box-sizing: border-box;
-
   z-index: 100;
 }
 
@@ -370,7 +350,6 @@ button:hover {
   }
 
   /* ICONOS DEL ESCRITORIO */
-
   .desktop-icons {
     display: grid;
     grid-template-columns: repeat(2, 80px);
@@ -378,74 +357,26 @@ button:hover {
     padding: 15px;
     width: auto;
   }
-
   .desktop-icon {
     width: 80px;
     font-size: 12px;
   }
-
   .desktop-icon svg {
     width: 38px;
     height: 38px;
   }
 
-
   /* VENTANA */
-
   .window {
     width: calc(100vw - 20px);
     max-width: none;
     height: calc(100vh - 70px);
-
     left: 10px !important;
     top: 10px !important;
-
     box-sizing: border-box;
   }
 
-
-  /* CONTENIDO DE LA VENTANA */
-
-  .acercade {
-    padding: 15px;
-    gap: 20px;
-  }
-
-
-  /* TEXTO */
-
-  .acercade-texto h1 {
-    font-size: 1.4rem;
-  }
-
-  .acercade-texto p {
-    font-size: 0.75rem;
-    line-height: 1.6;
-    letter-spacing: 0.5px;
-    text-align: left;
-  }
-
-
-  /* FOTO */
-
-  .acercade-foto {
-    width: 150px;
-    height: 150px;
-
-    margin: 0 auto;
-  }
-
-
-  /* BOTÓN */
-
-  .acercade-texto button {
-    width: 100%;
-    max-width: 220px;
-  }
-
-
   /* TASKBAR */
-
   .taskbar {
     height: 42px;
   }
@@ -460,4 +391,182 @@ button:hover {
     font-size: 11px;
   }
 
+}
+
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 225px;
+  height: 95%;
+  min-height: 0;
+  background: #d4d4d4;
+  overflow: hidden;
+}
+
+/* MENÚ */
+.about-menu {
+  background: #bccae6;
+  border-right: 2px solid #777;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.about-menu h4 {
+  font-size: 11px;
+  margin: 8px 0 3px;
+  color: #354b7b;
+  
+}
+
+.about-menu button {
+  text-align: left;
+  padding: 7px 5px;
+  border: 1px solid rgb(106, 139, 170);
+  background: #d0daf5;
+  cursor: pointer;
+  font-size: 12px;
+  color: #26334f;
+  font-weight: bold;
+}
+
+.about-menu button:hover {
+  background: #e8edfa;
+  border: 1px solid #616d83;
+}
+
+.about-menu button.selected {
+  background: #92afe0;
+  border: 1px solid #405f9b;
+  color: white;
+}
+
+/* CONTENIDO */
+.about-content {
+  margin-top: 20px;
+  padding: 0px;
+  overflow-y: auto;
+  min-width: 0;
+  background: #e4e0dd;
+}
+
+.about-content h2 {
+  margin-top: 0;
+  font-size: 24px;
+  padding: 10px 10px;
+}
+
+
+/* BARRA LATERAL */
+
+.about-sidebar {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background:  #bccae6;
+  border-left: 2px solid #4b4242;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+@media (max-width: 550px) {
+  .about-layout {
+    grid-template-columns: 105px 1fr;
+  }
+
+  .about-menu {
+    padding: 5px;
+  }
+
+  .about-content {
+    padding: 10px;
+  }
+
+  .about-sidebar {
+    padding: 10px;
+  }
+}
+
+.about-window {
+  position: absolute;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.estampas {
+  margin-top: 10px;
+  
+}
+
+/* ANIMACIÓN DEL PERSONAJE */
+.window-character {
+  position: absolute;
+  width: 180px;
+  height: auto;
+  right: -95px;
+  bottom: -65px;
+  z-index: 20;
+  pointer-events: none;
+  animation: character-float 3s ease-in-out infinite;
+}
+
+@keyframes character-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* =========================
+   BANNERS */
+
+.banners-home {
+  position: fixed;
+  bottom: 50px;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  overflow: hidden;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+}
+
+.banners-loop {
+  display: flex;
+  width: max-content;
+  animation: banner-scroll 20s linear infinite;
+  will-change: transform;
+}
+
+.banners-grupo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-right: 15px;
+  flex-shrink: 0;
+}
+
+.banners-grupo img {
+  height: 60px;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+}
+
+@keyframes banner-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }

@@ -1,0 +1,172 @@
+
+/* =================================
+   VENTANA INTRO - POP UP
+================================= */
+
+.intro-window {
+  position: absolute;
+  width: 480px;
+  height: 350px;
+  max-width: 90vw;
+  max-height: 80vh;
+
+  background: #f4eeee;
+  border: 2px solid #8f829a;
+  box-shadow:
+    4px 4px 0 #82758a,
+    8px 8px 0 rgba(0,0,0,0.15);
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  z-index: 200;
+
+  animation: intro-appear 0.45s ease-out;
+}
+
+/* ANIMACIÓN DE APARICIÓN */
+
+@keyframes intro-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* BARRA SUPERIOR */
+
+.intro-window .window-titlebar {
+  height: 30px;
+  background: #bba9c9;
+  color: #39303e;
+  border-bottom: 1px solid #8f829a;
+}
+
+/* CONTENIDO */
+
+.intro-content {
+  height: calc(100% - 30px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(#d9cbdc 0.8px, transparent 0.8px);
+
+  background-size: 12px 12px;
+}
+
+/* CAJITA INTERIOR */
+
+.intro-inner {
+  width: 100%;
+  padding: 25px 20px;
+  box-sizing: border-box;
+
+  text-align: center;
+
+  background: #fffafa;
+  border: 1px solid #d5bdcf;
+  outline: 3px double #e5d5e1;
+  outline-offset: 4px;
+
+  color: #514553;
+}
+
+/* DECORACIÓN SUPERIOR */
+
+.intro-decoration {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #aa8ca8;
+  margin-bottom: 15px;
+}
+
+/* TÍTULO */
+
+.intro-inner h1 {
+  font-family: 'Bree Serif', serif;
+  font-size: 34px;
+  font-weight: normal;
+  color: #79647d;
+  margin: 0 0 8px;
+}
+
+/* IDIOMAS */
+
+.intro-diminuto {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  color: #a58da3;
+  margin: 8px 0;
+}
+
+/* SEPARADOR */
+
+.intro-divider {
+  color: #bd9bb8;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+/* TEXTO */
+
+.intro-inner p {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #625664;
+
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+/* PIE */
+
+.intro-footer {
+  display: block;
+  margin-top: 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #ae8ba8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 550px) {
+
+  .intro-window {
+    width: calc(100vw - 30px);
+    height: 340px;
+    left: 15px !important;
+    top: 20px !important;
+  }
+
+  .intro-content {
+    padding: 18px;
+  }
+
+  .intro-inner {
+    padding: 20px 12px;
+  }
+
+  .intro-inner h1 {
+    font-size: 27px;
+  }
+
+  .intro-inner p {
+    font-size: 12px;
+  }
+
+}
